@@ -1,0 +1,94 @@
+/* Café La Esquina · estilos mobile first */
+:root {
+  --cafe: #6B3E26;
+  --cafe-oscuro: #3E2317;
+  --crema: #FFF8EE;
+  --crema-2: #F3E6D3;
+  --acento: #A8521A;
+  --wa: #0E7A36;
+  --texto: #3B2A20;
+  --texto-suave: #6B5A4D;
+  --radio: 14px;
+  --sombra: 0 6px 20px rgba(62, 35, 23, 0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--crema);
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { color: var(--cafe-oscuro); line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+a { color: var(--cafe); }
+.contenedor { width: min(1100px, 92%); margin-inline: auto; }
+
+.saltar { position: absolute; left: -999px; top: 0; background: var(--cafe-oscuro); color: #fff; padding: .5rem 1rem; z-index: 30; }
+.saltar:focus { left: 1rem; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 10; background: var(--crema); border-bottom: 1px solid var(--crema-2); }
+.header__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 0; }
+.logo { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--cafe-oscuro); }
+.nav { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+.nav a { text-decoration: none; font-weight: 600; padding: .5rem 0; display: inline-block; }
+.nav a:hover, .nav a:focus-visible { color: var(--acento); }
+
+/* Hero */
+.hero { padding: 2.5rem 0 3rem; background: linear-gradient(180deg, var(--crema) 0%, var(--crema-2) 100%); }
+.hero__contenido { display: grid; gap: 2rem; align-items: center; }
+.etiqueta { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; background: var(--cafe); color: var(--crema); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.hero__lead { font-size: 1.1rem; }
+.hero__imagen { border-radius: var(--radio); }
+.nota { color: var(--texto-suave); font-size: .9rem; margin-top: .75rem; }
+
+/* Botones */
+.btn { display: block; text-align: center; padding: .9rem 1.6rem; margin-top: 1rem; border-radius: 999px; font-weight: 700; text-decoration: none; min-height: 48px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: var(--sombra); }
+.btn--wa { background: var(--wa); color: #fff; }
+
+/* Secciones */
+.seccion { padding: 3.5rem 0; }
+.seccion--clara { background: #fff; }
+.seccion__intro { margin-top: -.25rem; color: var(--texto-suave); font-size: .95rem; }
+
+/* Menú: 1 columna en celular */
+.menu { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.producto { background: #fff; padding: 1.25rem; border-radius: var(--radio); box-shadow: var(--sombra); }
+.producto h3 { margin-bottom: .25rem; font-size: 1.2rem; }
+.producto p { margin: 0; }
+.producto--destacado { border: 2px solid var(--acento); }
+.precio { margin-top: .6rem !important; font-weight: 700; color: var(--acento); font-size: 1.15rem; }
+
+/* Cómo pedir */
+.pasos { display: grid; gap: 1rem; padding-left: 1.25rem; margin: 0; }
+.pasos li { padding-left: .25rem; }
+
+/* Ubicación */
+.ubicacion { display: grid; gap: 2rem; }
+.ubicacion p { margin: .3rem 0; }
+.mapa { width: 100%; min-height: 300px; border: 0; border-radius: var(--radio); }
+
+/* Footer */
+.footer { background: var(--cafe-oscuro); color: var(--crema-2); padding: 1.5rem 0 5rem; font-size: .9rem; text-align: center; }
+.footer p { margin: 0; }
+
+/* Botón flotante de WhatsApp (solo celular) */
+.wa-flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: var(--sombra); }
+
+/* De tablet en adelante */
+@media (min-width: 768px) {
+  .hero { padding: 5rem 0; }
+  .hero__contenido { grid-template-columns: 1.1fr 1fr; }
+  .menu { grid-template-columns: repeat(3, 1fr); }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .ubicacion { grid-template-columns: 1fr 1.3fr; align-items: center; }
+  .btn { display: inline-block; }
+  .wa-flotante { display: none; }
+  .footer { padding-bottom: 1.5rem; }
+}
